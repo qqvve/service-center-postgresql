@@ -1,0 +1,7 @@
+erDiagram
+    CLIENTS ||--o{ DEVICES : owns
+    DEVICES ||--o{ ORDERS : repaired_in
+    EMPLOYEES ||--o{ ORDERS : handles
+    ORDER_STATUSES ||--o{ ORDERS : classifies
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    SERVICES ||--o{ ORDER_ITEMS : included_as

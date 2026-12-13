@@ -1,0 +1,5 @@
+1) В Visual Studio/pgAdmin подключись к БД postgres.
+2) Выполни ../sql/01_create_database.sql один раз.
+3) Переключись на подключение service_center.
+4) Открой ../service_center_vs_all.sql и выполни целиком.
+5) Затем отдельно выполни acceptance и role tests по README.

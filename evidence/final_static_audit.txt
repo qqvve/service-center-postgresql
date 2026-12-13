@@ -1,0 +1,18 @@
+FINAL STATIC AUDIT — 2026-12-14
+
+PASS: 7 CREATE TABLE statements; 7 primary keys; 6 foreign keys.
+PASS: Q01-Q10 are present and separately documented.
+PASS: D01-D04 are present; D04 checks restored price after ROLLBACK.
+PASS: Base seed arithmetic: 20 clients, 30 devices, 5 employees, 10 services, 50 orders, 100 order items.
+PASS: Base seed keeps client 20 without orders and employee 5 without orders.
+PASS: All four statuses are generated; one employee has at least five completed orders; some clients have multiple orders; overdue active orders exist.
+PASS: All 10 services occur in the 100 base order items.
+PASS: Load arithmetic: +200 clients, +500 devices, +10,000 orders, +15,000 order items; final totals 220/530/5/10/10,050/15,100.
+PASS: Three non-duplicate extra indexes: orders(device_id), orders(planned_on), orders(status_code, received_on).
+PASS: Two identical EXPLAIN queries before and after indexing; result sets compared with EXCEPT ALL.
+PASS: Role DDL is isolated; unique project role names; no passwords; no DROP of existing schema/database.
+PASS: Negative constraint tests and separate operator/observer login tests are not part of deployment master.
+PASS: Restore verification checks 7 tables, row counts, 7 PK, 6 FK, 5 UNIQUE, 14 CHECK, and all 3 extra indexes.
+PASS: ZIP integrity verified; ERD PNG/PDF present.
+
+LIMITATION: This is a static/source and arithmetic audit. No PostgreSQL server/client was available in this environment, so SQL execution, real EXPLAIN plans, role logins, and backup/restore remain NOT RUN until executed on the user's PostgreSQL instance.

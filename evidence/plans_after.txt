@@ -1,0 +1,10 @@
+A09 — PLANS AFTER INDEXES
+
+Скопировать сюда фактический вывод двух EXPLAIN (ANALYZE, BUFFERS, VERBOSE) после CREATE INDEX и ANALYZE.
+Не заполнять примерными значениями.
+
+PLAN AFTER #1:
+[ВСТАВИТЬ ФАКТИЧЕСКИЙ ВЫВОД]
+
+PLAN AFTER #2:
+[ВСТАВИТЬ ФАКТИЧЕСКИЙ ВЫВОД]

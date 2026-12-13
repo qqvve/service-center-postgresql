@@ -1,0 +1,10 @@
+A09 — PLANS BEFORE INDEXES
+
+Выполнить 07_indexes.sql. Скопировать сюда фактический вывод двух EXPLAIN (ANALYZE, BUFFERS, VERBOSE) до CREATE INDEX.
+Не заполнять примерными значениями.
+
+PLAN BEFORE #1:
+[ВСТАВИТЬ ФАКТИЧЕСКИЙ ВЫВОД]
+
+PLAN BEFORE #2:
+[ВСТАВИТЬ ФАКТИЧЕСКИЙ ВЫВОД]

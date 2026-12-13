@@ -1,0 +1,27 @@
+STATIC REVIEW ONLY — PostgreSQL runtime execution was NOT performed in this environment.
+
+PASS  7 CREATE TABLE
+PASS  Q01-Q10
+PASS  D01-D04
+PASS  3 extra indexes
+PASS  no psql meta commands
+PASS  no destructive DROP SCHEMA/DATABASE
+PASS  A01-A13 acceptance
+PASS  separate negative tests
+PASS  separate role tests
+PASS  restore verification
+PASS  service_center_vs_all.sql lexical balance
+PASS  sql/09_acceptance_constraints.sql lexical balance
+PASS  sql/05_dml_transactions.sql lexical balance
+PASS  sql/04_queries.sql lexical balance
+PASS  sql/11_role_test_observer.sql lexical balance
+PASS  sql/01_create_database.sql lexical balance
+PASS  sql/08_roles.sql lexical balance
+PASS  sql/06_benchmark_data.sql lexical balance
+PASS  sql/10_role_test_operator.sql lexical balance
+PASS  sql/03_seed.sql lexical balance
+PASS  sql/07_indexes.sql lexical balance
+PASS  sql/02_schema.sql lexical balance
+PASS  sql/12_restore_verify.sql lexical balance
+PASS  no password literals
+PASS  role creation not ALTER existing

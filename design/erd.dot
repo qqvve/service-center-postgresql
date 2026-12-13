@@ -1,0 +1,18 @@
+digraph service_center {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.75", splines=polyline, fontname="Arial", label="СЕРВИСНЫЙ ЦЕНТР · ЛОГИЧЕСКАЯ ER-МОДЕЛЬ", labelloc=t, fontsize=20];
+  node [shape=plain, fontname="Arial"];
+  edge [fontname="Arial", fontsize=10, color="#344054", arrowsize=0.8];
+  clients [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEBFA"><B>clients</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> client_id</TD></TR><TR><TD ALIGN="LEFT">full_name · phone (UQ)</TD></TR><TR><TD ALIGN="LEFT">email · created_at</TD></TR></TABLE> >];
+  devices [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEBFA"><B>devices</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> device_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK, NN</B> client_id</TD></TR><TR><TD ALIGN="LEFT">kind · brand · model</TD></TR><TR><TD ALIGN="LEFT">serial_no (UQ)</TD></TR></TABLE> >];
+  employees [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEBFA"><B>employees</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> employee_id</TD></TR><TR><TD ALIGN="LEFT">full_name · position</TD></TR><TR><TD ALIGN="LEFT">phone (UQ) · is_active</TD></TR></TABLE> >];
+  statuses [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEBFA"><B>order_statuses</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> status_code</TD></TR><TR><TD ALIGN="LEFT">title (UQ)</TD></TR></TABLE> >];
+  orders [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEBFA"><B>orders</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> order_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK, NN</B> device_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK, NN</B> employee_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK, NN</B> status_code</TD></TR><TR><TD ALIGN="LEFT">received_on · planned_on</TD></TR><TR><TD ALIGN="LEFT">completed_on · created_at</TD></TR></TABLE> >];
+  services [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEBFA"><B>services</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> service_id</TD></TR><TR><TD ALIGN="LEFT">name (UQ) · price</TD></TR><TR><TD ALIGN="LEFT">is_active</TD></TR></TABLE> >];
+  items [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEBFA"><B>order_items</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK, FK, NN</B> order_id</TD></TR><TR><TD ALIGN="LEFT"><B>PK, FK, NN</B> service_id</TD></TR><TR><TD ALIGN="LEFT">qty · price_at_order</TD></TR></TABLE> >];
+  clients -> devices [label="1 : 0..N", arrowhead=vee];
+  devices -> orders [label="1 : 0..N", arrowhead=vee];
+  employees -> orders [label="1 : 0..N", arrowhead=vee];
+  statuses -> orders [label="1 : 0..N", arrowhead=vee];
+  orders -> items [label="1 : 0..N", arrowhead=vee];
+  services -> items [label="1 : 0..N", arrowhead=vee];
+}
